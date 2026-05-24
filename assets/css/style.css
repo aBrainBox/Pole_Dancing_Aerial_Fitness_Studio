@@ -19,7 +19,7 @@
   --text-secondary: #5a5a7a;
   --text-light: #9a9ab0;
   --bg-primary: #ffffff;
-  --bg-secondary: #fdf6f0;
+  --bg-secondary: #fff0f3;
   --bg-card: #ffffff;
   --card-overlay: rgba(255, 255, 255, 0.9);
   --border: #e8e0f0;
@@ -383,7 +383,7 @@ p { color: var(--text-secondary); line-height: 1.8; }
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--secondary) 0%, #2d1b3d 50%, #4a1040 100%);
+  background: linear-gradient(135deg, var(--secondary) 0%, #1d122b 50%, #0d0d1a 100%);
 }
 .hero-bg {
   position: absolute;
@@ -393,7 +393,7 @@ p { color: var(--text-secondary); line-height: 1.8; }
 .hero-bg img {
   width: 100%; height: 100%;
   object-fit: cover;
-  opacity: 0.3;
+  opacity: 0.5;
   transform: scale(1.1);
   animation: heroZoom 20s ease-in-out infinite alternate;
 }
@@ -404,7 +404,7 @@ p { color: var(--text-secondary); line-height: 1.8; }
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(26,26,46,0.85) 0%, rgba(45,27,61,0.7) 50%, rgba(201,24,74,0.3) 100%);
+  background: linear-gradient(135deg, rgba(26,26,46,0.55) 0%, rgba(26,26,46,0.3) 50%, rgba(201,24,74,0.02) 100%);
 }
 .hero-particles {
   position: absolute;
@@ -540,6 +540,9 @@ p { color: var(--text-secondary); line-height: 1.8; }
 /* ── Section Common ── */
 .section { padding: 6rem 1.5rem; }
 .section-sm { padding: 4rem 1.5rem; }
+.bg-secondary-section {
+  background: var(--bg-secondary);
+}
 .container { max-width: 1200px; margin: 0 auto; }
 .container-lg { max-width: 1400px; margin: 0 auto; }
 
@@ -1284,6 +1287,43 @@ select.form-control { appearance: none; cursor: pointer; }
 .auth-footer { text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-secondary); }
 .auth-footer a { color: var(--primary); font-weight: 600; }
 .auth-footer a:hover { text-decoration: underline; }
+
+/* Standardized corner radius consistency on auth pages */
+.auth-form-container .form-control,
+.auth-form-container .btn,
+.auth-form-container .social-btn {
+  border-radius: var(--radius-md) !important;
+}
+
+/* Global Social Sign-In Styles */
+.social-signin {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  width: 100%;
+}
+.social-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  transition: var(--transition-bounce);
+  cursor: pointer;
+}
+.social-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
 
 /* Responsive styles for Auth pages (mainly for 360px) */
 @media (max-width: 480px) {
