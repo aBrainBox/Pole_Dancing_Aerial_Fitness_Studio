@@ -316,6 +316,14 @@ p { color: var(--text-secondary); line-height: 1.8; }
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   padding: 2rem;
 }
+
+/* Tablet adjustments: menu starts at top instead of vertically centered */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .mobile-menu {
+    justify-content: flex-start;
+    padding-top: 5rem;
+  }
+}
 .mobile-menu.open { transform: translateX(0); }
 .mobile-menu .nav-link {
   font-size: 1.8rem;
@@ -1704,7 +1712,7 @@ select.form-control { appearance: none; cursor: pointer; }
 /* Back to Top */
 .back-to-top {
   position: fixed;
-  bottom: 2rem; left: 1.5rem;
+  bottom: 2rem; right: 1.5rem;
   width: 44px; height: 44px;
   background: var(--primary);
   color: #fff;
@@ -1718,6 +1726,17 @@ select.form-control { appearance: none; cursor: pointer; }
 }
 .back-to-top.visible { opacity: 1; pointer-events: all; }
 .back-to-top:hover { transform: translateY(-4px) scale(1.1); background: var(--primary-dark); }
+
+/* Back to Top — responsive spacing to avoid overlapping footer text */
+@media (max-width: 480px) {
+  .back-to-top { bottom: 5rem; right: 1rem; }
+}
+@media (min-width: 481px) and (max-width: 768px) {
+  .back-to-top { bottom: 3.5rem; }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .back-to-top { bottom: 3.5rem; }
+}
 
 /* ── 404 Page ── */
 .error-page {

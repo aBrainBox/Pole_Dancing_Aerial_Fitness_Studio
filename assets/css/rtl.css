@@ -77,3 +77,15 @@
   right: unset;
   left: 1.5rem;
 }
+
+/* Back to Top — mirror to left side in RTL */
+[dir="rtl"] .back-to-top {
+  right: unset;
+  left: 1.5rem;
+}
+@media (max-width: 480px) {
+  [dir="rtl"] .back-to-top {
+    right: unset;
+    left: 1rem;
+  }
+}
